@@ -1,5 +1,4 @@
 from decimal import Decimal
-from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
@@ -39,7 +38,7 @@ class Category(TimeStampedModel):
 
 
 class Product(TimeStampedModel):
-    sku = models.CharField(max_length=50, unique=True, blank=True)
+    sku = models.CharField(max_length=50, unique=True, blank=True, null=True)
     name = models.CharField(max_length=160)
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
     unit = models.CharField(max_length=30, default="piece")
