@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Activity, ArrowDownLeft, ArrowUpRight, Bell, Boxes, BriefcaseBusiness,
   CalendarDays, ChartNoAxesCombined, ChevronDown, CircleHelp, CreditCard,
@@ -137,7 +137,7 @@ function App() {
   );
 }
 
-function StatCard({ title, value, change, icon, tone }: { title: string; value: string; change: string; icon: React.ReactNode; tone: string }) {
+function StatCard({ title, value, change, icon, tone }: { title: string; value: string; change: string; icon: ReactNode; tone: string }) {
   return <div className="stat-card"><div className="stat-top"><span>{title}</span><div className={`stat-icon ${tone}`}>{icon}</div></div><strong className="stat-value">{value}</strong><span className="stat-change">{change}</span></div>;
 }
 
